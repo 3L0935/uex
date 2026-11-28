@@ -192,7 +192,8 @@ static partial class Cmds
                     var errs = res.Where(r => !r.Success).Select(r => $"{r.ObjectPath}: {(r.Error == null ? "failed" : Output.Unwrap(r.Error))}").ToList();
                     bool ok = errs.Count == 0;
                     if (!ok) bad++;
-                    items.Add(new { path = norm, ok, @class = main.ExportType, files, errors = errs.Count > 0 ? errs : null });
+                    var textures = TextureInfo.Collect(s, res);   // format / sRGB / compression of every image written
+                    items.Add(new { path = norm, ok, @class = main.ExportType, files, errors = errs.Count > 0 ? errs : null, textures = textures.Count > 0 ? textures : null });
                     continue;
                 }
                 var file = Path.Combine(outDir, norm.TrimStart('/').Replace('/', Path.DirectorySeparatorChar) + ".json");

@@ -178,6 +178,8 @@ When it is green, add `--save <id>` and you are done.
 | `map <pkg>` | a whole level (World) as a USD scene; DBD-style tile maps also accept `--format gltf\|actorx\|ueformat` |
 | `batch <file\|->` | many commands, one mount, NDJSON out |
 
+Every image `export` writes, textures pulled in by a mesh or material included, is described in `items[].textures`: cooked `format`, `srgb`, `compression` (`TC_Normalmap`, `TC_Masks`…), `lodGroup`, `normalMap`, `virtual`, address modes, and the written and source sizes. Use it to pick the colour space of a PNG instead of guessing from its name.
+
 Paths can be given as mount paths (`MyGame/Content/X.uasset`, exactly as `search` prints them) or in the usual Unreal forms: `/Game/X`, `/Game/X.X`, `Class'/Game/X.X'`, `/Game/X.X:Sub`.
 
 ### Batch
