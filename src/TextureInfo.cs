@@ -51,6 +51,8 @@ static class TextureInfo
                     normalMap = tex.IsNormalMap,
                     hdr = tex.IsHDR,
                     @virtual = pd?.VTData != null,
+                    // UDIM-like layout of a virtual texture: UVs span 0..W x 0..H, one block per UV unit (1x1 otherwise)
+                    blocks = new[] { pd?.VTData?.WidthInBlocks ?? 1u, pd?.VTData?.HeightInBlocks ?? 1u },
                     addressX = (tex as UTexture2D)?.AddressX.ToString(),
                     addressY = (tex as UTexture2D)?.AddressY.ToString(),
                 });

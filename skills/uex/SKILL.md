@@ -113,7 +113,7 @@ It outputs one compact JSON per line (NDJSON). The last line is `{"command":"bat
 
 Export defaults come from the profile (`ActorX` psk/pskx/psa, `Png`, `TopLayerOnly` materials). Override per call with `--mesh-format Gltf2|UEFormat|USD|OBJ`, `--texture-format`, `--material-depth`, `--no-materials`, or per game with `uex games set <id> --mesh-format …`.
 
-Each exported image is described in `items[].textures` (`format`, `srgb`, `compression`, `normalMap`, sizes). Read the colour space from `srgb` rather than from the file name: masks (`TC_Masks`) and normal maps are linear.
+Each exported image is described in `items[].textures` (`format`, `srgb`, `compression`, `normalMap`, `blocks`, sizes). Read the colour space from `srgb` rather than from the file name: masks (`TC_Masks`) and normal maps are linear.
 
 ## 5. Pitfalls
 
