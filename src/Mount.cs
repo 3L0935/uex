@@ -54,6 +54,9 @@ sealed class Session : IDisposable
             s.Provider.Initialize();
             SubmitKeys(s, prof.Aes, warnings);
             s.Provider.PostMount();
+            // PostMount leaves VirtualPaths empty (CUE4Parse 1.2.2.202611): without this, plugin paths such as
+            // /ACLPlugin/... or /<GamePlugin>/... never resolve, and ACL-compressed anims fail ("Unknown bone compression codec").
+            if (s.Provider.VirtualPaths.Count == 0) s.Provider.LoadVirtualPaths();
         }
         catch (UexError) { throw; }
         catch (Exception e) { throw new UexError("mount_failed", "mount failed: " + Output.Unwrap(e), "check --version and the paks folder (`uex setup probe`)"); }
