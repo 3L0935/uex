@@ -113,6 +113,8 @@ It outputs one compact JSON per line (NDJSON). The last line is `{"command":"bat
 
 Export defaults come from the profile (`ActorX` psk/pskx/psa, `Png`, `TopLayerOnly` materials). Override per call with `--mesh-format Gltf2|UEFormat|USD|OBJ`, `--texture-format`, `--material-depth`, `--no-materials`, or per game with `uex games set <id> --mesh-format …`.
 
+Multi-block virtual textures come out whole (`items[].virtualTexturesAssembled` lists them). A warning such as `exported mip 1` means the game never cooked mip 0 for every block: that is the highest complete resolution, not a bug.
+
 ## 5. Pitfalls
 
 - **Git Bash on Windows** rewrites `/Game/...` arguments into `C:/Program Files/Git/Game/...`. uex undoes that, but prefer mount paths as `search` prints them (`MyGame/Content/...`) or set `MSYS_NO_PATHCONV=1`.

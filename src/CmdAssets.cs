@@ -188,11 +188,12 @@ static partial class Cmds
                     es.Add(main);
                     Directory.CreateDirectory(outDir);
                     var res = es.RunAsync(outDir, opts, null, CancellationToken.None).GetAwaiter().GetResult();
+                    var vtFixed = VirtualTextures.FixExports(s, res, c.Warnings);   // CUE4Parse decodes block 0 of multi-block VTs only
                     var files = res.Where(r => r.Success).SelectMany(r => r.DiskFilePaths ?? Array.Empty<string>()).Distinct().ToList();
                     var errs = res.Where(r => !r.Success).Select(r => $"{r.ObjectPath}: {(r.Error == null ? "failed" : Output.Unwrap(r.Error))}").ToList();
                     bool ok = errs.Count == 0;
                     if (!ok) bad++;
-                    items.Add(new { path = norm, ok, @class = main.ExportType, files, errors = errs.Count > 0 ? errs : null });
+                    items.Add(new { path = norm, ok, @class = main.ExportType, files, errors = errs.Count > 0 ? errs : null, virtualTexturesAssembled = vtFixed.Count > 0 ? vtFixed : null });
                     continue;
                 }
                 var file = Path.Combine(outDir, norm.TrimStart('/').Replace('/', Path.DirectorySeparatorChar) + ".json");
@@ -237,9 +238,10 @@ static partial class Cmds
         es.Add(exp);
         Directory.CreateDirectory(outDir);
         var res = es.RunAsync(outDir, Options(s.Profile.Export ?? new ExportConfig(), a, fmt), null, CancellationToken.None).GetAwaiter().GetResult();
+        var vtFixed = VirtualTextures.FixExports(s, res, c.Warnings);
         var failed = res.Where(r => !r.Success).Select(r => $"{r.ObjectPath}: {(r.Error == null ? "failed" : Output.Unwrap(r.Error))}").ToList();
         c.Partial = failed.Count > 0;
-        return new { package = norm, exporter = used, outDir, files = res.Sum(r => r.DiskFilePaths?.Count ?? 0), failedCount = failed.Count, failed = failed.Take(50) };
+        return new { package = norm, exporter = used, outDir, files = res.Sum(r => r.DiskFilePaths?.Count ?? 0), failedCount = failed.Count, failed = failed.Take(50), virtualTexturesAssembled = vtFixed.Count > 0 ? vtFixed.Count : (int?)null };
     }
 
     // ---- batch -----------------------------------------------------------------------------------

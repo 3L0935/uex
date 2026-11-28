@@ -178,6 +178,8 @@ When it is green, add `--save <id>` and you are done.
 | `map <pkg>` | a whole level (World) as a USD scene; DBD-style tile maps also accept `--format gltf\|actorx\|ueformat` |
 | `batch <file\|->` | many commands, one mount, NDJSON out |
 
+Multi-block virtual textures (UDIM-like VTs, e.g. a 1x3 atlas) are assembled tile by tile: CUE4Parse alone decodes the first block only. `export` lists them in `items[].virtualTexturesAssembled` (`map` counts them) (blocks, mip used). When a game cooks mip 0 for the first block only, the first mip complete for every block is exported and a warning says so.
+
 Paths can be given as mount paths (`MyGame/Content/X.uasset`, exactly as `search` prints them) or in the usual Unreal forms: `/Game/X`, `/Game/X.X`, `Class'/Game/X.X'`, `/Game/X.X:Sub`.
 
 ### Batch
