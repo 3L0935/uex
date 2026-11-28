@@ -284,10 +284,17 @@ static partial class Cmds
         return new { summary = true, lines = n, ok, failed };
     }
 
+    /// <summary>
+    /// stdin as UTF-8 lines. Windows PowerShell pipes a UTF-8 BOM in front of the text when $OutputEncoding is UTF-8:
+    /// Console.In keeps it as U+FEFF, which turned the first batch line into "unknown command '﻿types'" and the
+    /// first --list path into a not_found. File input (File.ReadAllLines) already drops it.
+    /// </summary>
     static List<string> ReadAllStdin()
     {
         var l = new List<string>(); string s;
-        while ((s = Console.In.ReadLine()) != null) l.Add(s);
+        using var r = new StreamReader(Console.OpenStandardInput(), new System.Text.UTF8Encoding(false), detectEncodingFromByteOrderMarks: true);
+        while ((s = r.ReadLine()) != null) l.Add(s);
+        if (l.Count > 0) l[0] = l[0].TrimStart('﻿');   // a BOM that reached us already decoded
         return l;
     }
 }
